@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EmployeeOS — Sign In</title>
+  <meta name="description" content="Sign in or create an account to access the EmployeeOS dashboard."/>
+  <link rel="stylesheet" href="/css/auth.css"/>
+</head>
+<body>
+
+<!-- ── Background ───────────────────────────────────────────── -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<!-- ── Toast notification ───────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- ── Auth Stage ────────────────────────────────────────────── -->
+<div class="auth-stage">
+  <div class="auth-split" id="authCard">
+
+    <!-- ════ LEFT PANEL — forms ════════════════════════════════ -->
+    <div class="auth-left">
+
+      <!-- Brand -->
+      <div class="auth-brand">
+        <div class="auth-brand-mark">⚡</div>
+        <div class="auth-brand-text">Employee<em>OS</em></div>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login"    onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab"        id="tab-register" onclick="switchTab('register')">Sign Up</button>
+      </div>
+
+      <!-- ─── LOGIN FORM ──────────────────────────────────────── -->
+      <div class="auth-tab-body" id="body-login" style="display:flex;flex-direction:column;">
+        <h2>Welcome back</h2>
+
+        <div class="auth-msg-error" id="lErr"></div>
+
+        <div class="auth-field">
+          <label>Email</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">✉</span>
+            <input id="lEmail" type="email" placeholder="you@company.com" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label>Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔒</span>
+            <input id="lPass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+            <button class="auth-input-toggle" onclick="togglePw('lPass',this)" type="button">👁</button>
+          </div>
+        </div>
+
+        <button class="auth-submit" id="lBtn" onclick="doLogin()">Log in</button>
+
+        <div class="auth-switch">
+          Don't have an account? <a onclick="switchTab('register')">Sign Up</a>
+        </div>
+
+        <!-- Demo credentials hint -->
+        <div class="auth-demo-hint">
+          <strong>🧪 Demo Credentials</strong>
+          Admin : admin@admin.com / 1234567890<br/>
+          HR &nbsp;&nbsp;&nbsp;: vijay@hr.com / Vijay@2006<br/>
+          Employee: register a new account below
+        </div>
+      </div>
+
+      <!-- ─── REGISTER FORM ────────────────────────────────────── -->
+      <div class="auth-tab-body" id="body-register" style="display:none;flex-direction:column;">
+        <h2>Create account</h2>
+
+        <!-- Social buttons -->
+        <div class="auth-social-row">
+          <button class="auth-social-btn" title="Google" onclick="showToast('Social login not enabled in demo','info')">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.2-1 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/>
+              <path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.8 19.6 8.2 22 12 22z" fill="#34A853"/>
+              <path d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.1A9.9 9.9 0 002 12c0 1.6.4 3.2 1.1 4.5l3.3-2.6z" fill="#FBBC05"/>
+              <path d="M12 5.4c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 2.4 14.7 1.5 12 1.5c-3.8 0-7.2 2.4-8.9 5.9l3.3 2.6c.8-2.3 3-3.6 5.6-3.6z" fill="#EA4335"/>
+            </svg>
+          </button>
+          <button class="auth-social-btn" title="Facebook" onclick="showToast('Social login not enabled in demo','info')">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" fill="#1877f2"/>
+            </svg>
+          </button>
+          <button class="auth-social-btn" title="GitHub" onclick="showToast('Social login not enabled in demo','info')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 012.5-.34c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or sign up with email</span></div>
+
+        <div class="auth-msg-error" id="rErr"></div>
+        <div class="auth-msg-ok"    id="rOk"></div>
+
+        <div class="auth-field">
+          <label>Full Name</label>
+          <div class="auth-input-wrap">
+            <input id="rName" class="no-icon" placeholder="Your full name" autocomplete="name"/>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label>Email</label>
+          <div class="auth-input-wrap">
+            <input id="rEmail" class="no-icon" type="email" placeholder="you@company.com" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label>Password</label>
+          <div class="auth-input-wrap">
+            <input id="rPass" class="no-icon" type="password" placeholder="Min 6 characters" autocomplete="new-password"/>
+            <button class="auth-input-toggle" onclick="togglePw('rPass',this)" type="button">👁</button>
+          </div>
+        </div>
+
+        <button class="auth-submit" id="rBtn" onclick="doRegister()">Create Account</button>
+
+        <div class="auth-switch">
+          Already have an account? <a onclick="switchTab('login')">Sign In</a>
+        </div>
+
+        <div class="auth-back" style="margin-top:8px;">
+          <a href="/index.html">← Back to homepage</a>
+        </div>
+      </div>
+
+    </div><!-- /auth-left -->
+
+    <!-- ════ RIGHT PANEL — login visual ════════════════════════ -->
+    <div class="auth-right auth-right-login" id="right-login">
+      <div class="auth-cube-scene">
+        <svg class="auth-cube-svg" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#c8d8f8"/>
+              <stop offset="100%" style="stop-color:#8aabee"/>
+            </linearGradient>
+            <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#7398d8"/>
+              <stop offset="100%" style="stop-color:#4a6fc0;stop-opacity:.85"/>
+            </linearGradient>
+            <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#9ab5e8"/>
+              <stop offset="100%" style="stop-color:#6888c8;stop-opacity:.9"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="178" rx="52" ry="10" fill="rgba(59,111,212,.18)"/>
+          <polygon points="100,38 158,72 100,106 42,72"   fill="url(#cubeTop)"  opacity=".95"/>
+          <polygon points="42,72 100,106 100,162 42,128"  fill="url(#cubeLeft)"/>
+          <polygon points="158,72 100,106 100,162 158,128" fill="url(#cubeRight)"/>
+          <polygon points="100,38 130,55 100,72 70,55" fill="rgba(255,255,255,.3)"/>
+          <polyline points="100,38 158,72 158,128 100,162 42,128 42,72 100,38" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <line x1="100" y1="106" x2="100" y2="162" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="auth-right-text">
+        <h3>Secure &amp; role-based access</h3>
+        <p>Your data is protected with BCrypt passwords and signed JWT tokens. Three role levels give everyone the right view.</p>
+        <a href="/index.html">← Back to homepage</a>
+      </div>
+    </div>
+
+    <!-- ════ RIGHT PANEL — register visual ════════════════════ -->
+    <div class="auth-right auth-right-register" id="right-register" style="display:none;">
+      <div style="text-align:center;padding:24px;">
+        <div style="font-size:64px;margin-bottom:20px;">🌱</div>
+        <div class="auth-right-text">
+          <h3>Join EmployeeOS today</h3>
+          <p>Create your account and access the employee directory, analytics, and all HR tools instantly.</p>
+          <br/>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:rgba(255,255,255,.55);text-align:left;">
+            <div>✅ Real database storage (MySQL)</div>
+            <div>✅ BCrypt-hashed password</div>
+            <div>✅ Instant JWT token on signup</div>
+            <div>✅ Employee role with full read access</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /auth-split -->
+</div><!-- /auth-stage -->
+
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  // Expose showToast for inline onclick buttons
+  function showToast(msg, type) {
+    // Delegate to auth.js showToast (already defined globally)
+    if (typeof window._showToast === 'function') window._showToast(msg, type);
+    else {
+      let t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'show ' + (type||'info');
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+  }
+
+  // Handle URL hash for direct signup link
+  if (window.location.hash === '#register') {
+    switchTab('register');
+  }
+</script>
+</body>
+</html>

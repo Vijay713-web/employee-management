@@ -1,0 +1,63 @@
+HELP.md
+target/
+target/
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/test/**/target/
+### STS ###
+### STS ###
+.apt_generated
+.apt_generated
+.classpath
+.classpath
+.factorypath
+.factorypath
+.project
+.project
+.settings
+.settings
+.springBeans
+.springBeans
+.sts4-cache
+.sts4-cache
+### IntelliJ IDEA ###
+### IntelliJ IDEA ###
+.idea
+.idea
+*.iws
+*.iws
+*.iml
+*.iml
+*.ipr
+*.ipr
+### NetBeans ###
+### NetBeans ###
+/nbproject/private/
+/nbproject/private/
+/nbbuild/
+/nbbuild/
+/dist/
+/dist/
+/nbdist/
+/nbdist/
+/.nb-gradle/
+/.nb-gradle/
+build/
+build/
+!**/src/main/**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+!**/src/test/**/build/
+### VS Code ###
+### VS Code ###
+.vscode/
+.vscode/
+### Secrets — NEVER commit these ###
+application-local.properties
+*.env
+.env
+.env.local
+.env.production
