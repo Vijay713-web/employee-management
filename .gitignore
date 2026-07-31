@@ -61,3 +61,13 @@ application-local.properties
 .env
 .env.local
 .env.production
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# H2 Database
+backend/data/
+backend/*.mv.db
+backend/*.trace.db
